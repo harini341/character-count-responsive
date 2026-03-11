@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Counter</title>
+
+<style>
+
+body{
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg,#4e73df,#6f42c1);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0;
+}
+
+/* Main container */
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    width:450px;
+    max-width:90%;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:10px;
+    color:#333;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+/* Textarea */
+
+textarea{
+    width:100%;
+    height:130px;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    resize:none;
+    font-size:14px;
+    outline:none;
+}
+
+textarea:focus{
+    border-color:#4e73df;
+}
+
+/* Counter section */
+
+.counter-box{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+    font-size:14px;
+}
+
+#counter{
+    color:#444;
+}
+
+#remaining{
+    color:#4e73df;
+    font-weight:bold;
+}
+
+#warning{
+    color:red;
+    font-size:13px;
+    margin-top:5px;
+}
+
+/* -------- RESPONSIVE DESIGN -------- */
+
+/* Tablet */
+
+@media (max-width:768px){
+
+.container{
+    width:90%;
+    padding:25px;
+}
+
+h2{
+    font-size:22px;
+}
+
+textarea{
+    height:120px;
+    font-size:15px;
+}
+
+.counter-box{
+    font-size:14px;
+}
+
+}
+
+/* Mobile */
+
+@media (max-width:480px){
+
+body{
+    padding:15px;
+}
+
+.container{
+    width:100%;
+    padding:20px;
+}
+
+h2{
+    font-size:20px;
+}
+
+.subtitle{
+    font-size:13px;
+}
+
+textarea{
+    height:100px;
+    font-size:14px;
+}
+
+.counter-box{
+    flex-direction:column;
+    gap:5px;
+    font-size:13px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Message Box</h2>
+<p class="subtitle">Maximum 200 characters</p>
+
+<textarea id="message" maxlength="200" placeholder="Type your message..."></textarea>
+
+<div class="counter-box">
+<span id="counter">0 / 200 characters</span>
+<span id="remaining"></span>
+</div>
+
+<p id="warning"></p>
+
+</div>
+
+<script>
+
+let textarea = document.getElementById("message")
+let counter = document.getElementById("counter")
+let remainingText = document.getElementById("remaining")
+let warning = document.getElementById("warning")
+
+let maxLength = 200
+
+textarea.addEventListener("input", function(){
+
+let typed = textarea.value.length
+let remaining = maxLength - typed
+
+counter.textContent = typed + " / " + maxLength + " characters"
+remainingText.textContent = remaining + " remaining"
+
+if(remaining === 0){
+warning.textContent = "Character limit reached!"
+}
+else{
+warning.textContent = ""
+}
+
+})
+
+</script>
+
+</body>
+
+</html>
